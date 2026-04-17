@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Comic Universe Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Chat & Plot Tools -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <i class="fa-solid fa-bolt brand-icon"></i>
+                <h1>ComicAI</h1>
+            </div>
+            
+            <div class="chat-container">
+                <div class="chat-header">
+                    <i class="fa-solid fa-robot"></i> Plot Assistant
+                </div>
+                <div class="chat-history" id="chat-history">
+                    <div class="message rx">Hello! I'm here to help you design plots, write dialogues, and flesh out your characters. What are we building today?</div>
+                </div>
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chat-input" placeholder="Type your story idea..." autocomplete="off">
+                    <button id="send-chat"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Area: Comic Panel Canvas -->
+        <main class="main-canvas">
+            <header class="top-nav glass-panel">
+                <h2 id="project-title" contenteditable="true" spellcheck="false">My Epic Comic Volume 1</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="btn-add-panel"><i class="fa-solid fa-plus"></i> New Panel</button>
+                </div>
+            </header>
+            
+            <div class="comic-grid" id="comic-grid">
+                <!-- Panels dynamically added here -->
+            </div>
+            
+            <!-- Generation Drawer -->
+            <div class="generation-drawer glass-panel collapsed" id="generation-drawer">
+                <span class="drawer-drag-handle"></span>
+                <div class="gen-tools">
+                    <div class="gen-field">
+                        <label>Panel Description (Image Prompt)</label>
+                        <textarea id="panel-prompt" placeholder="E.g., A cybernetic ninja standing on a neon-lit rooftop during a thunderstorm, dynamic angle, comic book style, highly detailed..."></textarea>
+                    </div>
+                    <div class="gen-options">
+                        <div>
+                            <label>Style</label>
+                            <select id="panel-style">
+                                <option value="comic book style, inked, cel shaded, highly detailed illustration">Classic Comic</option>
+                                <option value="manga style, black and white manga, screen tones, anime illustration">Manga</option>
+                                <option value="cyberpunk style, neon colors, digital painting, sci-fi">Cyberpunk</option>
+                                <option value="watercolor style, soft edges, ethereal, studio ghibli anime">Watercolor/Ghibli</option>
+                                <option value="cinematic photo, realistic, 8k, dramatic lighting">Cinematic Realism</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Aspect Ratio</label>
+                            <select id="panel-ratio">
+                                <option value="square">Square (1:1)</option>
+                                <option value="landscape">Landscape (16:9)</option>
+                                <option value="portrait">Portrait (9:16)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-accent btn-large" id="btn-generate-panel">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Panel
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
